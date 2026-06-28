@@ -4,98 +4,147 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7f3ee">
   <title>Phoenix Horizon Homes</title>
   <style>
     :root {
-      --red: #c51f35;
-      --gold: #e6a328;
-      --ink: #111827;
-      --muted: #6b7280;
-      --bg: #ffffff;
+      --red: #c82036;
+      --gold: #eda832;
+      --ink: #151923;
+      --muted: #667085;
+      --paper: rgba(255, 255, 255, 0.82);
+      --line: rgba(21, 25, 35, 0.08);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
+
+    html { min-height: 100%; }
 
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
-      background: radial-gradient(circle at top, #fff7ea 0, #ffffff 32%, #f8fafc 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(237, 168, 50, 0.18), rgba(237, 168, 50, 0) 34%),
+        linear-gradient(180deg, #fbf8f3 0%, #f7f3ee 48%, #f5f6f7 100%);
+      display: grid;
+      place-items: center;
       padding: 32px 18px;
     }
 
     main {
-      width: 100%;
-      max-width: 680px;
+      width: min(720px, 100%);
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
       text-align: center;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      border-radius: 28px;
-      padding: 52px 28px 36px;
-      box-shadow: 0 24px 80px rgba(17, 24, 39, 0.08);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 34px;
+      padding: clamp(42px, 8vw, 72px) clamp(24px, 6vw, 58px) 38px;
+      box-shadow: 0 30px 90px rgba(17, 24, 39, 0.10);
+      backdrop-filter: blur(14px);
+      animation: rise 900ms ease-out both;
+    }
+
+    .brand {
+      position: relative;
+      margin-bottom: clamp(30px, 6vw, 48px);
+      isolation: isolate;
+    }
+
+    .brand::before {
+      content: "";
+      position: absolute;
+      inset: -38px -54px auto;
+      height: 180px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(237, 168, 50, 0.20), rgba(237, 168, 50, 0) 68%);
+      z-index: -1;
+      animation: glow 8s ease-in-out infinite alternate;
     }
 
     img {
-      width: min(260px, 78vw);
+      width: min(320px, 76vw);
       height: auto;
       display: block;
-      margin: 0 auto 34px;
+      filter: drop-shadow(0 12px 28px rgba(17, 24, 39, 0.08));
     }
 
     h1 {
       margin: 0;
-      font-size: clamp(32px, 6vw, 52px);
-      letter-spacing: 0.04em;
-      font-weight: 700;
+      max-width: 580px;
+      font-size: clamp(34px, 6vw, 58px);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      font-weight: 750;
       color: var(--red);
     }
 
     .rule {
-      width: 72px;
+      width: 86px;
       height: 3px;
       background: linear-gradient(90deg, var(--red), var(--gold));
       border-radius: 99px;
-      margin: 26px auto;
+      margin: 28px auto;
     }
 
     p {
       margin: 0 auto;
-      max-width: 440px;
-      font-size: clamp(18px, 3vw, 22px);
-      line-height: 1.55;
+      max-width: 500px;
+      font-size: clamp(18px, 2.6vw, 22px);
+      line-height: 1.65;
       color: var(--muted);
     }
 
     .contact {
-      margin-top: 28px;
+      margin-top: 30px;
       font-size: 16px;
+      color: #727b8c;
     }
 
     a {
       color: var(--ink);
       text-decoration: none;
-      border-bottom: 1px solid rgba(17, 24, 39, 0.24);
+      border-bottom: 1px solid rgba(21, 25, 35, 0.24);
+      transition: border-color 180ms ease, color 180ms ease;
     }
 
+    a:hover { border-color: var(--gold); color: var(--red); }
+
     footer {
-      margin-top: 46px;
+      margin-top: clamp(44px, 8vw, 64px);
       font-size: 13px;
-      color: #9ca3af;
+      color: #9aa3b2;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glow {
+      from { opacity: 0.55; transform: scale(0.98); }
+      to { opacity: 1; transform: scale(1.03); }
+    }
+
+    @media (max-width: 520px) {
+      main { min-height: auto; border-radius: 26px; }
+      .contact { font-size: 15px; }
     }
   </style>
 </head>
 <body>
   <main aria-label="Phoenix Horizon Homes coming soon page">
-    <img src="logo.jpg" alt="Phoenix Horizon Homes logo">
-    <h1>Coming Soon</h1>
+    <div class="brand" aria-hidden="true">
+      <img src="logo.jpg" alt="">
+    </div>
+    <h1>A New Website Is On the Horizon</h1>
     <div class="rule" aria-hidden="true"></div>
-    <p>Our new website is currently under construction. Thank you for visiting.</p>
+    <p>Thank you for visiting. Our new website is currently under construction.</p>
     <p class="contact">For inquiries, please contact <a href="mailto:info@phhomes.com">info@phhomes.com</a>.</p>
     <footer>&copy; 2026 Phoenix Horizon Homes</footer>
   </main>
